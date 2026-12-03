@@ -268,6 +268,37 @@ body.plp #parts{padding-top:32px}
 body.plp #parts .sh{display:none}
 @media (max-width:860px){.cats{grid-template-columns:1fr}.cat{height:300px}body.plp .plp-h{grid-template-columns:1fr}}
 
+
+/* services showcase */
+.sx{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,3vw,40px);align-items:stretch}
+.sx-list{display:flex;flex-direction:column;border-top:1px solid var(--dkl)}
+.sx-row{position:relative;display:grid;grid-template-columns:44px 1fr 28px;align-items:center;gap:14px;padding:26px 4px;text-align:left;border-bottom:1px solid var(--dkl);color:var(--dkm);transition:color .3s}
+.sx-row::after{content:"";width:22px;height:22px;justify-self:end;background:currentColor;opacity:.0;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat;transform:translateX(-8px);transition:.35s var(--e)}
+.sx-row:hover{color:#ddd}
+.sx-row.on{color:#fff}
+.sx-row.on::after{opacity:1;transform:none;color:var(--red)}
+.sx-n{font-weight:600;font-size:13px;letter-spacing:.06em}
+.sx-row.on .sx-n{color:var(--red)}
+.sx-tt b{display:block;font-size:clamp(24px,2.6vw,36px);font-weight:600;letter-spacing:-.03em;line-height:1.1}
+.sx-tt small{display:block;font-size:14.5px;margin-top:6px;max-height:0;opacity:0;overflow:hidden;transition:max-height .45s var(--e),opacity .35s}
+.sx-row.on .sx-tt small{max-height:70px;opacity:1;color:#bdbab4}
+.sx-bar{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--red);transform:scaleX(0);transform-origin:left}
+.sx-row.on .sx-bar{animation:sxbar 6s linear forwards}
+.sx.paused .sx-row.on .sx-bar{animation:none;transform:scaleX(1)}
+@keyframes sxbar{to{transform:scaleX(1)}}
+.sx-stage{position:relative;border-radius:18px;overflow:hidden;min-height:520px;background:#222}
+.sx-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .7s var(--e),transform 1.4s var(--e)}
+.sx-stage img.on{opacity:1;transform:none}
+.sx-card{position:absolute;left:16px;right:16px;bottom:16px;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:end;padding:18px 20px;border-radius:14px;background:rgba(255,255,255,.94);color:var(--ink);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 20px 50px -20px rgba(0,0,0,.5)}
+.sx-card .mono{color:var(--mute)}
+.sx-card ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.sx-card li{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 11px;border-radius:99px;background:var(--bg);border:1px solid var(--line);font-size:13px}
+.sx-card li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red)}
+.sx-card .acts{display:flex;flex-direction:column;gap:6px}
+.sx-card .btn{height:40px;font-size:13.5px;padding:0 14px}
+@media (max-width:1100px){.sx{grid-template-columns:1fr}.sx-stage{min-height:420px;order:-1}}
+@media (max-width:640px){.sx-stage{min-height:460px}.sx-card{grid-template-columns:1fr}.sx-card .acts{flex-direction:row}.sx-card .btn{flex:1}.sx-row{padding:18px 2px}}
+
 /* cases */
 .cases{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(300px,1fr);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:thin}
 .case{scroll-snap-align:start;border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--line)}
@@ -530,25 +561,21 @@ footer{background:var(--dk);color:#fff;padding-top:clamp(56px,7vw,88px);overflow
 <section class="sec in dark" id="services" aria-labelledby="h-svc">
   <div class="sh">
     <div><span class="pill">Services</span><h2 id="h-svc">Less downtime. Lower running cost.</h2><p class="lead">We repair, recondition and inspect compressors — at your plant or in our workshop.</p></div>
-    <a class="btn b-white" href="#contact">Book a service <svg class="i go"><use href="#a"/></svg></a>
   </div>
-  <div class="svcs">
-    <article class="sv rv"><div class="sv-im"><img src="assets/p-kit.jpg" alt="" loading="lazy"><span class="sv-n">01</span></div><div class="sv-b">
-      <h3>Reconditioning</h3><p class="sv-o">Reuse worn parts. Pay less than new.</p>
-      <ul><li>Valves cleaned, lapped and tested</li><li>Worn plates and springs replaced</li><li>Returned ready to fit</li></ul>
-      <button class="sv-cta" data-svc="Reconditioning">Get a price <svg class="i i-sm"><use href="#a"/></svg></button></div></article>
-    <article class="sv rv"><div class="sv-im"><img src="assets/hero.jpg" alt="" loading="lazy"><span class="sv-n">02</span></div><div class="sv-b">
-      <h3>Onsite repair</h3><p class="sv-o">We come to your plant.</p>
-      <ul><li>Breakdown call-outs</li><li>Planned overhauls</li><li>Start-up support</li></ul>
-      <button class="sv-cta" data-svc="Onsite repair">Book a visit <svg class="i i-sm"><use href="#a"/></svg></button></div></article>
-    <article class="sv rv"><div class="sv-im"><img src="assets/p-valve.jpg" alt="" loading="lazy"><span class="sv-n">03</span></div><div class="sv-b">
-      <h3>Health check</h3><p class="sv-o">Find problems before they stop you.</p>
-      <ul><li>Full condition check</li><li>List of parts wearing out</li><li>Written report</li></ul>
-      <button class="sv-cta" data-svc="Health check">Book a check <svg class="i i-sm"><use href="#a"/></svg></button></div></article>
-    <article class="sv rv"><div class="sv-im"><img src="assets/machining.jpg" alt="" loading="lazy"><span class="sv-n">04</span></div><div class="sv-b">
-      <h3>Reverse engineering</h3><p class="sv-o">Get parts that are no longer made.</p>
-      <ul><li>Measured from your sample</li><li>Made to OEM quality</li><li>Ready for repeat orders</li></ul>
-      <button class="sv-cta" data-svc="Reverse engineering">Send a sample <svg class="i i-sm"><use href="#a"/></svg></button></div></article>
+  <div class="sx" id="sx">
+    <div class="sx-list" role="tablist" aria-label="Services">
+      <button class="sx-row on" role="tab" aria-selected="true" data-i="0"><span class="sx-n">01</span><span class="sx-tt"><b>Reconditioning</b><small>Reuse worn parts. Pay less than new.</small></span><i class="sx-bar"></i></button>
+      <button class="sx-row" role="tab" aria-selected="false" data-i="1"><span class="sx-n">02</span><span class="sx-tt"><b>Onsite repair</b><small>We come to your plant.</small></span><i class="sx-bar"></i></button>
+      <button class="sx-row" role="tab" aria-selected="false" data-i="2"><span class="sx-n">03</span><span class="sx-tt"><b>Health check</b><small>Find problems before they stop you.</small></span><i class="sx-bar"></i></button>
+      <button class="sx-row" role="tab" aria-selected="false" data-i="3"><span class="sx-n">04</span><span class="sx-tt"><b>Reverse engineering</b><small>Get parts that are no longer made.</small></span><i class="sx-bar"></i></button>
+    </div>
+    <div class="sx-stage" role="tabpanel" aria-live="polite">
+      <img class="on" src="assets/s-recon.jpg" alt="Valve plate being reconditioned">
+      <img src="assets/s-onsite.jpg" alt="Service tool kit beside a compressor" loading="lazy">
+      <img src="assets/s-health.jpg" alt="Vibration analyser on a compressor" loading="lazy">
+      <img src="assets/s-reverse.jpg" alt="Worn plate measured next to a new copy" loading="lazy">
+      <div class="sx-card" id="sxCard"></div>
+    </div>
   </div>
   <div class="inds"><span class="mono">Trusted in</span><span>Oil &amp; gas</span><span>Refineries</span><span>Petrochemicals</span><span>Power</span><span>Steel</span><span>Cement</span><span>Pharma</span><span>Fertiliser</span><span>Food &amp; dairy</span><span>Industrial gases</span><span>Railways &amp; shipping</span><span>Defence</span></div>
 </section>
@@ -557,7 +584,7 @@ footer{background:var(--dk);color:#fff;padding-top:clamp(56px,7vw,88px);overflow
 <section class="sec in ach-sec" aria-labelledby="h-ach">
   <div class="sh"><div><span class="pill">Track record</span><h2 id="h-ach">60 years of keeping plants running.</h2></div></div>
   <div class="ach">
-    <figure class="ach-im rv"><img src="assets/machining.jpg" alt="Machining a valve plate" loading="lazy"><figcaption><span class="mono">Made in Kolkata</span>Parts designed and machined in-house.</figcaption></figure>
+    <figure class="ach-im rv"><img src="assets/kolkata.jpg" alt="Howrah Bridge over the Hooghly, Kolkata" loading="lazy"><figcaption><span class="mono">Made in Kolkata · since 1965</span>From Kolkata to plants across India and the world.</figcaption></figure>
     <div class="ach-g">
       <div class="aw rv"><span class="ring" aria-hidden="true"></span><b>1965</b><span class="aw-t">Founded</span><p>Six decades in compressor spares.</p></div>
       <div class="aw rv"><span class="ring" aria-hidden="true"></span><b>17+</b><span class="aw-t">Industries</span><p>From refineries to dairies.</p></div>
@@ -832,8 +859,24 @@ function setStep(i){si=i;$$('.st').forEach((s,j)=>s.classList.toggle('on',j===i)
 $$('.st').forEach(s=>s.onclick=()=>{auto=false;setStep(+s.dataset.s)});
 setInterval(()=>{if(auto&&!document.hidden)setStep((si+1)%4)},4200);
 
+/* services showcase */
+(function(){
+  const D=[
+    {k:'Reconditioning',g:['Valves cleaned and lapped','Worn plates and springs replaced','Tested before return'],c:'Get a price'},
+    {k:'Onsite repair',g:['Breakdown call-outs','Planned overhauls','Start-up support'],c:'Book a visit'},
+    {k:'Health check',g:['Full condition check','Parts wearing out, listed','Written report'],c:'Book a check'},
+    {k:'Reverse engineering',g:['Measured from your sample','Made to OEM quality','Ready for repeat orders'],c:'Send a sample'}
+  ];
+  const sx=$('#sx'),rows=$$('.sx-row'),imgs=$$('.sx-stage img'),card=$('#sxCard');let i=0,t;
+  function show(n){i=n;rows.forEach((r,j)=>{r.classList.toggle('on',j===n);r.setAttribute('aria-selected',j===n)});imgs.forEach((m,j)=>m.classList.toggle('on',j===n));
+    const d=D[n];card.innerHTML=`<div><span class="mono">You get</span><ul>${d.g.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="acts"><button class="btn b-red" data-svc="${d.k}">${d.c} <svg class="i go"><use href="#a"/></svg></button><a class="btn b-wa" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent('Hi ORIENTAL, I need '+d.k.toLowerCase()+' for my compressor.')}"><svg class="i"><use href="#wa"/></svg>WhatsApp</a></div>`;
+    rows[n].querySelector('.sx-bar').style.animation='none';void rows[n].offsetWidth;rows[n].querySelector('.sx-bar').style.animation='';}
+  function loop(){clearTimeout(t);if(!sx.classList.contains('paused'))t=setTimeout(()=>{show((i+1)%4);loop()},6000)}
+  rows.forEach(r=>{r.addEventListener('click',()=>{sx.classList.add('paused');show(+r.dataset.i)});r.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover)').matches){sx.classList.add('paused');show(+r.dataset.i)}})});
+  show(0);loop();
+})();
 /* service buttons -> contact form */
-$$('[data-svc]').forEach(b=>b.onclick=()=>{document.getElementById('contact').scrollIntoView();setTimeout(()=>{const m=$('#cMsg');m.value=`${b.dataset.svc} for my compressor.`;$('#cName').focus({preventScroll:true})},450)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-svc]');if(!b)return;document.getElementById('contact').scrollIntoView();setTimeout(()=>{const m=$('#cMsg');m.value=`${b.dataset.svc} for my compressor.`;$('#cName').focus({preventScroll:true})},450)});
 
 /* video: load YouTube only on click */
 $('#vid').addEventListener('click',function(){this.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/qt1sPqdAPyk?autoplay=1&rel=0" title="ORIENTAL video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'},{once:true});
